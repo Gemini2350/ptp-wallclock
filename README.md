@@ -3,7 +3,7 @@
 [![Docker](https://github.com/Gemini2350/ptp-wallclock/actions/workflows/docker-publish.yml/badge.svg)](https://github.com/Gemini2350/ptp-wallclock/actions/workflows/docker-publish.yml)
 [![Docker Hub](https://img.shields.io/docker/pulls/gemini2350/ptp-wallclock)](https://hub.docker.com/r/gemini2350/ptp-wallclock)
 
-<p align="center"><img src="./clock2.png" alt="High-precision LED wall clock showing 19:05:37.23269755" width="800" height="auto"/></p>
+<p align="center"><img src="./wallclock.jpg" alt="High-precision LED wall clock showing 18:26:38.28 and counting" width="800" height="auto"/></p>
 
 **An open-source measurement instrument for PTPv1, PTPv2 and gPTP
 (IEEE 802.1AS).**
@@ -34,7 +34,7 @@ Computer Club talk
 From the reference build (CM5 + GNSS HAT), measuring a commercial
 grandmaster for weeks, around the clock:
 
-<p align="center"><img src="./gnss-status.png" alt="GNSS status: locked, 12 sats used, servo residual ±46 ns RMS, time error +42 ns over 1.8 million Syncs" width="700" height="auto"/></p>
+<p align="center"><img src="./gnss-status.png" alt="GNSS status: locked, 12 sats used, servo residual ±17 ns RMS, 3.5 million Syncs measured" width="700" height="auto"/></p>
 
 <p align="center"><img src="./web-settings.png" alt="Web interface: live PTP clock, status panel, BMCA master list, and the analysis charts including time error vs GNSS" width="640" height="auto"/></p>
 
