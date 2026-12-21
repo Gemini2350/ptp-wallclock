@@ -5062,7 +5062,9 @@ int main(int argc, char **argv) {
     matrix_options.brightness = g_settings.brightness;
     runtime_opt.gpio_slowdown = 2;
 
-    RGBMatrix *matrix = RGBMatrix::CreateFromOptions(matrix_options, runtime_opt);
+    // --led-* flags override the defaults above
+    RGBMatrix *matrix = RGBMatrix::CreateFromFlags(
+        &argc, &argv, &matrix_options, &runtime_opt);
     if (!matrix) {
         std::cerr << "Failed to initialize RGB matrix\n";
         return 1;
