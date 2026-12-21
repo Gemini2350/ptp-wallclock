@@ -27,6 +27,11 @@ LED_FLAGS="--led-limit-refresh=120 --led-no-busy-waiting"
 
 ### Reducing flicker (Pi 4 and older)
 
+First rule out undervoltage, which shows up as brief blanks followed by
+a few seconds of flicker: `vcgencmd get_throttled` should print
+`throttled=0x0`. If it doesn't, power the Pi from its own USB supply
+instead of through the HAT.
+
 By default the Adafruit HAT's LED pulses are timed in software, which
 can cause visible flicker. A small
 [hardware mod](https://github.com/hzeller/rpi-rgb-led-matrix#improving-flicker-hardware-patch)
