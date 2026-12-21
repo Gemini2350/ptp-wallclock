@@ -7,7 +7,8 @@ After=network-online.target
 # Starts as root: the privileged PTP ports (319/320) are bound and the GPIO
 # is initialized first, then the rpi-rgb-led-matrix library drops privileges
 # to daemon on its own.
-ExecStart=/usr/local/bin/ptp-clock
+EnvironmentFile=-/etc/default/ptp-wallclock
+ExecStart=/usr/local/bin/ptp-clock $LED_FLAGS
 WorkingDirectory=/var/lib/ptp-wallclock
 Restart=on-failure
 RestartSec=5

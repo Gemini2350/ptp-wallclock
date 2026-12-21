@@ -16,7 +16,9 @@ GPS. It needs two signals:
   [the precision build](#the-precision-build-hardware-pps-capture-on-a-cm5)
 
 Example receiver: the Waveshare MAX-M8Q GNSS HAT (PPS on GPIO 18 out of
-the box, stacks under the LED matrix HAT without pin conflicts). Both
+the box, stacks under the LED matrix HAT without pin conflicts, unless
+the LED HAT has the [flicker mod](reference.md#reducing-flicker-pi-4-and-older),
+which uses GPIO 18). Both
 device fields in the UI are dropdowns listing what exists on the
 system. OS preparation is one command, then a reboot (automatic when
 something changed):

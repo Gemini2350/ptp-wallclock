@@ -14,6 +14,37 @@ runs, on any network that carries PTP.
   - 2 × [HUB75 LED panel 32×64](https://www.waveshare.com/RGB-Matrix-P3-64x32.htm) (32×128 total)
 - Ethernet on a PTP-capable network (grandmaster or PTP-enabled switch)
 
+### Matrix options
+
+To override the matrix defaults, put any
+[`--led-*` flag](https://github.com/hzeller/rpi-rgb-led-matrix#changing-parameters-via-command-line-flags)
+in `/etc/default/ptp-wallclock` (kept when `install.sh` is re-run),
+then restart the service:
+
+```bash
+LED_FLAGS="--led-limit-refresh=120 --led-no-busy-waiting"
+```
+
+### Reducing flicker (Pi 4 and older)
+
+By default the Adafruit HAT's LED pulses are timed in software, which
+can cause visible flicker. A small
+[hardware mod](https://github.com/hzeller/rpi-rgb-led-matrix#improving-flicker-hardware-patch)
+lets the Pi's PWM hardware time them instead:
+
+1. With the power off, solder a jumper between GPIO 4 and GPIO 18 on
+   the HAT
+2. Set `dtparam=audio=off` in `/boot/firmware/config.txt` (onboard
+   audio uses the same PWM hardware)
+3. Set `LED_FLAGS="--led-gpio-mapping=adafruit-hat-pwm"` in
+   `/etc/default/ptp-wallclock`
+4. Reboot
+
+**Not compatible with GNSS PPS on GPIO 18**, the `install.sh --gnss`
+default: the jumper puts the panel signal on that pin. Do not stack a
+GNSS HAT that outputs PPS there. Wire PPS to a free pin instead and
+install with, for example, `sudo GNSS_PPS_GPIO=25 ./install.sh --gnss`.
+
 ## Docker — no LED hardware needed
 
 The clock runs headless in a container: same PTP client, same web
